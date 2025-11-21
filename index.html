@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Xin Lỗi Hiền 🥺</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        background: #ffe6f2;
+        overflow-x: hidden;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        text-align: center;
+        margin: 0;
+        padding-bottom: 50px;
+    }
+
+    h1 {
+        margin-top: 30px;
+        color: #ff4d88;
+        font-size: 35px;
+        text-shadow: 0 0 10px white;
+        animation: pulse 2s infinite;
+    }
+
+    /* --- AVATAR --- */
+    .avatar {
+        width: 250px; /* Đã chỉnh to hơn xíu để nhìn rõ ảnh */
+        height: 250px;
+        border-radius: 50%;
+        border: 6px solid #ff9ecb;
+        margin-top: 20px;
+        object-fit: cover; /* Cắt ảnh cho vừa hình tròn */
+        /* object-position: center top;  Nếu muốn lấy phần đầu nhiều hơn thì bỏ comment dòng này */
+        box-shadow: 0 0 20px pink;
+        animation: spin 10s linear infinite;
+        transition: 0.3s;
+        background-color: white; /* Nền trắng phòng khi ảnh chưa load */
+    }
+    
+    .avatar:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 40px #ff4d88;
+    }
+
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+    /* --- CHỮ CHẠY --- */
+    .running-container {
+        width: 100%;
+        overflow: hidden;
+        margin-top: 20px;
+        background: rgba(255, 255, 255, 0.3);
+        padding: 10px 0;
+    }
+    .running-text {
+        font-size: 22px;
+        color: #d6336c;
+        font-weight: bold;
+        white-space: nowrap;
+        display: inline-block;
+        animation: run 10s linear infinite;
+    }
+    @keyframes run { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+    /* --- NÚT BẤM XIN LỖI --- */
+    .btn-xinloi {
+        margin-top: 30px;
+        background: linear-gradient(45deg, #ff6699, #ff99cc);
+        border: none;
+        padding: 15px 30px;
+        border-radius: 50px;
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        transition: 0.3s;
+        animation: bounce 2s infinite;
+    }
+    .btn-xinloi:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 25px rgba(255, 105, 180, 0.6);
+    }
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    /* --- HỘP THOẠI (POPUP) --- */
+    .modal {
+        display: none; /* Ẩn mặc định */
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.5);
+        justify-content: center;
+align-items: center;
+    }
+    .modal-content {
+        background-color: #fff0f5;
+        margin: 15% auto;
+        padding: 30px;
+        border: 4px solid #ff6699;
+        border-radius: 20px;
+        width: 80%;
+        max-width: 400px;
+        text-align: center;
+        box-shadow: 0 0 30px #ff3366;
+        animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+    @keyframes popIn {
+        0% { transform: scale(0); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+    .modal h2 { color: #ff3366; margin-bottom: 15px; }
+    .modal p { font-size: 18px; color: #555; line-height: 1.5; }
+    .close-btn {
+        margin-top: 20px;
+        background: #ff6699;
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    /* --- HIỆU ỨNG TIM & HOA --- */
+    .heart, .flower {
+        position: absolute;
+        pointer-events: none; /* Để không che mất nút bấm */
+    }
+    .heart {
+        width: 20px;
+        height: 20px;
+        background: pink;
+        transform: rotate(45deg);
+        animation: floatUp 4s linear forwards; /* forwards để giữ trạng thái cuối nếu cần */
+        opacity: 0.8;
+        z-index: 1;
+    }
+    .heart:before, .heart:after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: inherit; /* Kế thừa màu */
+        border-radius: 50%;
+    }
+    .heart:before { top: -10px; left: 0; }
+    .heart:after { left: -10px; top: 0; }
+
+    .flower {
+        top: -50px;
+        font-size: 24px;
+        animation: fall 5s linear infinite;
+        z-index: 1;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) rotate(45deg) scale(1); opacity: 1; }
+        100% { transform: translateY(-800px) rotate(45deg) scale(1.5); opacity: 0; }
+    }
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+    <h1>Hiền ơi… Tha lỗi cho anh nha 🥺💗</h1>
+
+    <img class="avatar" src="Hien.jpeg" alt="Ảnh của Hiền">
+
+    <div class="running-container">
+        <div class="running-text">Em biết lỗi rồi… Em thương Hiền lắm… Em hứa sẽ ngoan… Đừng giận em nữa nha… 💗</div>
+    </div>
+
+    <button class="btn-xinloi" onclick="clickEffect()">
+        Hiền ơi bấm vào đây đi 👉👈
+    </button>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <h2>Anh Sai Rồi! 😭</h2>
+            <p>Anh hứa từ nay sẽ không làm Hiền buồn nữa.</p>
+            <p><b>Tha lỗi cho anh nha? Đi mà...</b></p>
+            <p>❤️❤️❤️</p>
+            <button class="close-btn" onclick="closeModal()">Oki tha cho đó</button>
+        </div>
+    </div>
+<audio id="bgMusic" autoplay loop>
+        <source src="https://docs.google.com/uc?export=download&id=1W0t5F14wZl1aD0z9yX9zQzZ9zQzZ9zQ" type="audio/mpeg">
+    </audio>
+
+<script>
+    /* --- 1. HIỆU ỨNG NỀN (Chạy liên tục) --- */
+    function createBackgroundElement(type) {
+        const el = document.createElement("div");
+        el.className = type;
+        el.style.left = Math.random() * window.innerWidth + "px";
+        
+        if(type === 'heart') {
+            el.style.background = "hsl(" + Math.random()*360 + ", 80%, 80%)";
+        } else {
+            const flowers = ["🌸", "💮", "🌺", "🌷", "🍀"];
+            el.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+            el.style.fontSize = (15 + Math.random() * 20) + "px";
+        }
+        
+        document.body.appendChild(el);
+        
+        // Tự xóa sau 5s
+        setTimeout(() => el.remove(), 5000);
+    }
+
+    // Tạo nền tim và hoa rơi thưa thớt
+    setInterval(() => createBackgroundElement('heart'), 800);
+    setInterval(() => createBackgroundElement('flower'), 1000);
+
+    /* --- 2. XỬ LÝ NÚT BẤM --- */
+    function clickEffect() {
+        // Hiện Popup
+        document.getElementById("myModal").style.display = "flex";
+        
+        // Phát nhạc (do trình duyệt chặn autoplay nên cần tương tác mới phát được)
+        var audio = document.querySelector("audio");
+        if(audio) audio.play().catch(e => console.log("Cần tương tác để phát nhạc"));
+
+        // BẮN TIM TUNG TÓE (50 trái tim)
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                const heart = document.createElement("div");
+                heart.className = "heart";
+                // Vị trí ngẫu nhiên từ dưới màn hình bay lên
+                heart.style.left = Math.random() * window.innerWidth + "px";
+                heart.style.top = window.innerHeight + "px"; 
+                heart.style.background = "#ff3366";
+                // Tốc độ ngẫu nhiên
+                heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, i * 50); // Mỗi tim cách nhau 50ms
+        }
+    }
+
+    function closeModal() {
+        document.getElementById("myModal").style.display = "none";
+        alert("Yêu Hiền nhất trên đời! 😍");
+    }
+</script>
+
+</body>
+</html>
